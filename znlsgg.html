@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正能量是个桂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "PingFang SC", sans-serif;
+        }
+
+        /* 页面背景：暖色调渐变动画 */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(120deg, #f9e8b8, #f5d78e, #e8b968);
+            background-size: 200% 200%;
+            animation: bgGradient 15s ease infinite;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 背景渐变动画 */
+        @keyframes bgGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 核心容器：居中展示 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 主标题：动态缩放+文字渐变 */
+        .main-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            color: #8b5a2b;
+            margin: 60px 0 20px;
+            background: linear-gradient(90deg, #8b5a2b, #a06c34, #8b5a2b);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleGradient 3s ease infinite, titleScale 2s ease-in-out infinite alternate;
+            text-shadow: 0 2px 10px rgba(139, 90, 43, 0.2);
+        }
+
+        /* 标题渐变动画 */
+        @keyframes titleGradient {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        /* 标题缩放动画 */
+        @keyframes titleScale {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* 副标题：淡入+晃动效果 */
+        .sub-title {
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: #5c4033;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: subFade 2s ease 1s forwards, subShake 3s ease-in-out infinite 2s;
+        }
+
+        @keyframes subFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes subShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
+        }
+
+        /* 内容卡片：悬浮动效 */
+        .content-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(139, 90, 43, 0.15);
+            margin-bottom: 60px;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: cardFade 2s ease 1.5s forwards;
+        }
+
+        @keyframes cardFade {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-card p {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .content-card p strong {
+            color: #8b5a2b;
+            font-weight: 700;
+        }
+
+        /* 桂花飘落动画容器 */
+        .osmanthus {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* 桂花样式 */
+        .petal {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f9e8b8;
+            border-radius: 50% 0;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            transform: rotate(45deg);
+            box-shadow: 0 0 5px rgba(245, 222, 179, 0.8);
+        }
+
+        /* 桂花飘落动画（随机速度、方向、延迟） */
+        @keyframes fall {
+            0% {
+                transform: translate(0, -10px) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(random(100vw), 100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            .main-title {
+                margin: 40px 0 15px;
+            }
+            .content-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 桂花飘落容器 -->
+    <div class="osmanthus"></div>
+
+    <!-- 核心内容容器 -->
+    <div class="container">
+        <h1 class="main-title">正能量是个桂</h1>
+        <h2 class="sub-title">—— 珍贵的美好，向阳而生 ✨</h2>
+        
+        <div class="content-card">
+            <p>「桂」是桂花，是金秋的甜香，是藏在生活里的温柔；</p>
+            <p>「桂」也是珍贵，是<span strong>不期而遇的温暖</span>，是<span strong>生生不息的希望</span>；</p>
+            <p>愿我们都能带着满腔热爱，把平凡的日子过得热气腾腾，因为——<strong>正能量，本就是最珍贵的呀</strong>！</p>
+        </div>
+    </div>
+
+    <script>
+        // 生成桂花飘落效果
+        function createOsmanthus() {
+            const osmanthusContainer = document.querySelector('.osmanthus');
+            const petalCount = 80; // 桂花数量
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+
+                // 随机样式：位置、大小、动画时长、延迟
+                const left = Math.random() * 100; // 水平位置（%）
+                const size = Math.random() * 8 + 6; // 大小（6-14px）
+                const duration = Math.random() * 15 + 10; // 飘落时长（10-25s）
+                const delay = Math.random() * 20; // 延迟（0-20s）
+
+                petal.style.left = `${left}vw`;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+
+                osmanthusContainer.appendChild(petal);
+
+                // 花瓣落地后重新生成
+                petal.addEventListener('animationend', () => {
+                    petal.remove();
+                    setTimeout(() => createOsmanthusSingle(), 0);
+                });
+            }
+        }
+
+        // 生成单个桂花（用于补充落地的花瓣）
+        function createOsmanthusSingle() {
+            const osmanthusContainer = document.querySelector('.osmanthus');
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+
+            const left = Math.random() * 100;
+            const size = Math.random() * 8 + 6;
+            const duration = Math.random() * 15 + 10;
+            const delay = 0;
+
+            petal.style.left = `${left}vw`;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.animationDelay = `${delay}s`;
+
+            osmanthusContainer.appendChild(petal);
+
+            petal.addEventListener('animationend', () => {
+                petal.remove();
+                setTimeout(() => createOsmanthusSingle(), 0);
+            });
+        }
+
+        // 页面加载完成后生成桂花
+        window.addEventListener('load', createOsmanthus);
+    </script>
+</body>
+</html>
